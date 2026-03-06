@@ -44,6 +44,10 @@ function shapeForecast(raw: OpenWeatherResponse): ForecastData {
     const localDate = new Date(localMs)
     const dateKey = localDate.toISOString().slice(0, 10)
 
+    if (!dayMap.has(dateKey) && dayMap.size >= 5) {
+      continue
+    }
+
     // Format time in local timezone
     const hours = localDate.getUTCHours()
     const minutes = localDate.getUTCMinutes()
