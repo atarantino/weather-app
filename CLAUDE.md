@@ -14,6 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Architecture
 
 This is a **TanStack Start** (React SSR framework) app using:
+
 - **TanStack Router** with file-based routing (`src/routes/`)
 - **TanStack Query** for data fetching, integrated via `src/integrations/tanstack-query/`
 - **Tailwind CSS v4** with `@tailwindcss/vite` plugin
