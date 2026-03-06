@@ -1,9 +1,5 @@
-import {
-  createFileRoute,
-  Link
-  
-} from '@tanstack/react-router'
-import type {ErrorComponentProps} from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { fetchForecast } from '#/lib/weather'
 import ForecastView from '#/components/ForecastView'
 
