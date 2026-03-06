@@ -33,7 +33,7 @@ export const fetchForecast = createServerFn({ method: 'GET' })
     return shapeForecast(raw)
   })
 
-function shapeForecast(raw: OpenWeatherResponse): ForecastData {
+export function shapeForecast(raw: OpenWeatherResponse): ForecastData {
   const offsetMs = raw.city.timezone * 1000
 
   const dayMap = new Map<string, ForecastEntry[]>()
