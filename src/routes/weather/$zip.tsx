@@ -1,16 +1,9 @@
-import {
-  createFileRoute,
-  Link
-  
-} from '@tanstack/react-router'
-import type {ErrorComponentProps} from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { fetchForecast } from '#/lib/weather'
 import ForecastView from '#/components/ForecastView'
 
 export const Route = createFileRoute('/weather/$zip')({
-  head: ({ params }) => ({
-    meta: [{ title: `Weather for ${params.zip} | Weather Forecast` }],
-  }),
   loader: async ({ params }) => {
     return fetchForecast({ data: params.zip })
   },
