@@ -1,9 +1,14 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { Search } from 'lucide-react'
+import { Search, Info } from 'lucide-react'
 import { Input } from '#/components/ui/input'
 import { Button } from '#/components/ui/button'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '#/components/ui/tooltip'
 import { cn } from '#/lib/utils'
 
 interface ZipSearchProps {
@@ -52,10 +57,25 @@ export default function ZipSearch({
             setZip(e.target.value)
             if (error) setError('')
           }}
-          placeholder="Enter US zip code"
+          placeholder="12345"
+          title="Please enter a 5-digit US zip code"
           aria-label="Zip code"
-          className="w-48 rounded-full border-[var(--line)] bg-[var(--surface-strong)] pl-9 pr-4 placeholder:text-[var(--sea-ink-soft)]"
+          className="w-48 rounded-full border-[var(--line)] bg-[var(--surface-strong)] pl-9 pr-10 placeholder:text-[var(--sea-ink-soft)]"
         />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 -translate-y-1/2"
+              aria-label="Zip code format help"
+            >
+              <Info className="h-4 w-4 text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)]" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Enter a 5-digit US zip code (e.g., 90210)</p>
+          </TooltipContent>
+        </Tooltip>
       </div>
       <Button
         type="submit"
