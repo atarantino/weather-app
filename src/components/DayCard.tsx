@@ -6,7 +6,7 @@ import {
 } from '#/components/ui/collapsible'
 import { Card } from '#/components/ui/card'
 import type { ForecastDay } from '#/lib/weather.types'
-import HourRow from './HourRow'
+import HourlyTable from './HourlyTable'
 import { cn } from '#/lib/utils'
 
 interface DayCardProps {
@@ -65,10 +65,8 @@ export default function DayCard({ day, defaultOpen = false }: DayCardProps) {
         </CollapsibleTrigger>
 
         <CollapsibleContent>
-          <div className="border-t border-[var(--line)] px-2 py-2 sm:px-3">
-            {day.entries.map((entry) => (
-              <HourRow key={entry.dt} entry={entry} />
-            ))}
+          <div className="border-t border-[var(--line)]">
+            <HourlyTable entries={day.entries} />
           </div>
         </CollapsibleContent>
       </Card>

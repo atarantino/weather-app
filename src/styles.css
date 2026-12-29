@@ -355,6 +355,36 @@ a {
   }
 }
 
+.hourly-table {
+  border-collapse: collapse;
+}
+
+.hourly-table thead th {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.hourly-table tbody tr:hover {
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .hourly-table tbody tr {
+    display: block;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+  }
+
+  .hourly-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .hourly-table tbody td {
+    display: block;
+    text-align: left !important;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: color-mix(in oklab, var(--header-bg) 84%, transparent 16%);
